@@ -104,7 +104,7 @@ Just describe them: "Pay rent on the 1st of every month", "Weekly report every F
 | `TASK_ORCHARD_DB` | Path to the SQLite database file. | `$XDG_DATA_HOME/task-orchard/orchard.db`, which is normally `~/.local/share/task-orchard/orchard.db` |
 | `TASK_ORCHARD_TZ` | Your timezone as an IANA name, such as `Europe/London`. | `$TZ`, then the system timezone, else UTC. |
 | `TASK_ORCHARD_MODEL_BASIC` | The model for everyday conversation with the assistant. | `claude-haiku-5-5` |
-| `TASK_ORCHARD_MODEL_STRATEGIC` | The model for work that needs more thought, chosen with `chat --strategic` or `/strategic`. | `claude-haiku-5-5` |
+| `TASK_ORCHARD_MODEL_STRATEGIC` | The model for work that needs more thought, chosen with `chat --strategic` or `/strategic`. | `claude-sonnet-5-5` |
 | `TASK_ORCHARD_API_BASE_URL` | Send model requests to this gateway (a LiteLLM proxy, say) instead of the Claude API. Needs `TASK_ORCHARD_API_KEY`. | none: the Claude API |
 | `TASK_ORCHARD_API_KEY` | The key for that gateway. When set, it is the only credential used; `ANTHROPIC_API_KEY` and `ant` logins are ignored. Keep it secret. | none |
 | `TASK_ORCHARD_THINKING` | `summarized` asks for summaries of the model's reasoning, for transcripts and `/last`. `omit` sends no thinking setting, for a gateway that rejects it. | `summarized` |
@@ -154,7 +154,7 @@ For testing, a few more look at what the model works with, without asking it. Th
 
 The input line has the usual editing keys and history (the up arrow reaches earlier runs too). Each `chat` keeps a transcript of every message and tool result as JSON lines, in a new file under `~/.cache/task-orchard/transcripts/` (its path is shown at the start); `chat --transcript FILE` appends to FILE instead, and `--no-transcript` keeps none. `ask "..."` runs one turn and exits: 0 on success, 1 if the model could not be reached.
 
-The two tiers differ in model (both Haiku by default) and in how much effort the model spends: medium for basic, high for strategic. Each conversation re-sends what came before; the prompt and the conversation are marked for caching to keep that cheap. When a conversation gets very long you are told, and `/new` starts afresh without losing anything, because your tasks and profile live in the database.
+The two tiers differ in model (Haiku for basic, Sonnet for strategic, by default) and in how much effort the model spends: medium for basic, high for strategic. Each conversation re-sends what came before; the prompt and the conversation are marked for caching to keep that cheap. When a conversation gets very long you are told, and `/new` starts afresh without losing anything, because your tasks and profile live in the database.
 
 ## On Discord
 

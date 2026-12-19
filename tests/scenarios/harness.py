@@ -2,8 +2,8 @@
 
 A scenario asserts on what was called and on the end state, never on wording.
 Each one names its tier and runs on that tier's setting, so by default on
-claude-haiku-5-5. Set TASK_ORCHARD_MODEL_BASIC or TASK_ORCHARD_MODEL_STRATEGIC
-to try a different model.
+claude-haiku-5-5 (basic) or claude-sonnet-5-5 (strategic). Set
+TASK_ORCHARD_MODEL_BASIC or TASK_ORCHARD_MODEL_STRATEGIC to try a different model.
 """
 
 from __future__ import annotations

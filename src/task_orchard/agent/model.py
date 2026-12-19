@@ -16,8 +16,8 @@ Requests follow the current Claude API documentation:
 - reply content is converted with the SDK's own to_dict, so every block,
   including reasoning blocks, goes back exactly as it came;
 - server-side fallback on a refusal is requested only for models known to
-  support it, and only from the Claude API directly. Haiku 5.5, the default,
-  does not support it.
+  support it, and only from the Claude API directly. Haiku 5.5, the basic
+  default, does not support it; Sonnet 5.5, the strategic default, does.
 
 The model may also be reached through a gateway that speaks the same Messages
 API, such as a LiteLLM proxy. Then the client is given the gateway's URL and

@@ -6,7 +6,8 @@ TASK_ORCHARD_TZ   IANA timezone name for the user, e.g. "Europe/London".
                   Default: $TZ, then the system zone, then UTC.
 TASK_ORCHARD_MODEL_BASIC      The app's model for everyday conversation.
 TASK_ORCHARD_MODEL_STRATEGIC  The app's model for work that needs more thought.
-                  Both default to claude-haiku-5-5 (SPEC 10.2, two tiers).
+                  Basic defaults to claude-haiku-5-5, strategic to
+                  claude-sonnet-5-5 (SPEC 10.2, two tiers).
                   Sent exactly as given, so a gateway's own names work.
 TASK_ORCHARD_API_BASE_URL  Reach the model through this gateway (LiteLLM, say)
                   instead of the Claude API. Requires TASK_ORCHARD_API_KEY.
@@ -48,7 +49,8 @@ ENV_API_KEY = "TASK_ORCHARD_API_KEY"
 ENV_THINKING = "TASK_ORCHARD_THINKING"
 THINKING_SUMMARIZED = "summarized"
 THINKING_OMIT = "omit"
-DEFAULT_MODEL = "claude-haiku-5-5"
+DEFAULT_MODEL_BASIC = "claude-haiku-5-5"
+DEFAULT_MODEL_STRATEGIC = "claude-sonnet-5-5"
 
 
 # Told to the model, by the app's prompt and the MCP server's instructions alike,
@@ -69,8 +71,8 @@ class Settings:
     timezone_detected: bool = True
     # TASK_ORCHARD_TZ was set: it overrides the zone stored in the database (SPEC 3.1).
     timezone_explicit: bool = False
-    model_basic: str = DEFAULT_MODEL
-    model_strategic: str = DEFAULT_MODEL
+    model_basic: str = DEFAULT_MODEL_BASIC
+    model_strategic: str = DEFAULT_MODEL_STRATEGIC
     # Where `chat` writes a transcript when no --transcript is given.
     transcript_dir: Path = field(default_factory=lambda: default_transcript_dir(os.environ))
     # Lines typed into `chat`, for the up arrow across runs.
@@ -145,8 +147,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         timezone=tz,
         timezone_detected=detected,
         timezone_explicit=bool(env.get(ENV_TZ)),
-        model_basic=env.get(ENV_MODEL_BASIC) or DEFAULT_MODEL,
-        model_strategic=env.get(ENV_MODEL_STRATEGIC) or DEFAULT_MODEL,
+        model_basic=env.get(ENV_MODEL_BASIC) or DEFAULT_MODEL_BASIC,
+        model_strategic=env.get(ENV_MODEL_STRATEGIC) or DEFAULT_MODEL_STRATEGIC,
         transcript_dir=default_transcript_dir(env),
         chat_history=default_chat_history(env),
         discord_token=env.get(ENV_DISCORD_TOKEN) or None,

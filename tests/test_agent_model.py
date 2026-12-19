@@ -64,7 +64,8 @@ def with_fake(model: AnthropicModel, messages: FakeMessages) -> AnthropicModel:
 
 def test_the_tiers_come_from_the_settings(tmp_path) -> None:
     settings = load_settings({"TASK_ORCHARD_DB": str(tmp_path / "x.db"), "TASK_ORCHARD_TZ": "UTC"})
-    assert settings.model_basic == settings.model_strategic == "claude-haiku-5-5"
+    assert settings.model_basic == "claude-haiku-5-5"
+    assert settings.model_strategic == "claude-sonnet-5-5"
     models = models_for(
         load_settings(
             {
